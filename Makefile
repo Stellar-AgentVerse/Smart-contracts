@@ -75,6 +75,14 @@ provenance-test:
 audit:
 	cargo audit
 
+# Check the vendored one-way-channel WASM against its recorded hash.
+channel-verify:
+	bash scripts/verify-channel-wasm.sh
+
+# Also rebuild it from the pinned commit. Needs the tool versions in its README.
+channel-rebuild:
+	bash scripts/verify-channel-wasm.sh --rebuild
+
 # Unsigned release freeze (commit, toolchain, lockfile hash, WASM hashes).
 freeze-release:
 	bash scripts/freeze-release.sh

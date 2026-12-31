@@ -71,6 +71,9 @@ jobs:
       - name: Provenance verifier negative tests
         run: make provenance-test
 
+      - name: Verify vendored channel WASM
+        run: make channel-verify
+
       - name: Audit dependencies
         run: make audit
 

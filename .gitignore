@@ -3,6 +3,8 @@ target
 /target
 **/target/
 *.wasm
+# Pinned and hash-checked, see the README next to it.
+!contracts/compute_router/vendor/one-way-channel/channel.wasm
 
 # Local settings
 .soroban
