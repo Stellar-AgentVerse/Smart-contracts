@@ -16,4 +16,4 @@ my-token = { path = "../tokens" }
 
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
-stellar-tokens = { git = "https://github.com/OpenZeppelin/stellar-contracts", tag = "v0.7.1" }
+stellar-tokens = { workspace = true }

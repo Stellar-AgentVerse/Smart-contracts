@@ -19,13 +19,12 @@ implicitly.
 
 ## 1. Dependency provenance (blocking prerequisite)
 
-- [ ] [#9 — Security: define dependency provenance and reproducible audit
+- [x] [#9 — Security: define dependency provenance and reproducible audit
   policy](https://github.com/Stellar-AgentVerse/Smart-contracts/issues/9) is
-  closed and the locked dependency graph is reproducible.
-
-This item is **out of scope for this PR** — it is tracked and resolved in
-#9, not duplicated here. This checklist will not be marked ready for
-Mainnet while #9 is open, per the acceptance criteria of #26.
+  implemented: `docs/security/dependency-allowlist.json` pins OpenZeppelin
+  git packages to commit `3f81125bed3114cc93f5fca6d13240082050269a`,
+  `make provenance` / `make provenance-test` / `make audit` run as distinct
+  CI steps. Closing #9 still requires this to land on `main`.
 
 ## 2. Freeze: commit, toolchain, WASM hashes, interfaces, migration plan
 
@@ -43,6 +42,8 @@ Mainnet while #9 is open, per the acceptance criteria of #26.
   `README.md` under "Migración de instancias existentes": redeploy both
   contracts, bind once with `set_marketplace`, no automatic balance
   reinterpretation, any balance migration must be explicit and auditable.
+- [x] `make freeze-release` writes an unsigned freeze artifact (commit,
+  rustc/cargo/host, `Cargo.lock` SHA-256, WASM hashes) to `deploy-artifacts/`.
 - [ ] The frozen commit hash, toolchain versions, and WASM hashes for the
   actual Mainnet release candidate are recorded in a signed release note
   (template: `docs/security/AUDIT_PROCESS.md#sign-off-record`) before

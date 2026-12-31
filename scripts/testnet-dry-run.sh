@@ -55,7 +55,9 @@ TOKEN_WASM="${RELEASE_DIR}/my_token.wasm"
 MKT_WASM="${RELEASE_DIR}/prompt_marketplace.wasm"
 
 PROMPT_ID="dryrun-prompt-$$"
+PAUSE_PROMPT_ID="dryrun-pause-$$"
 PROMPT_PRICE=500
+PAUSE_PROMPT_PRICE=100
 REMINT_AMOUNT=200
 MINT_AMOUNT=1000
 

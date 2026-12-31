@@ -12,6 +12,7 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
       - "contracts/**"
+      - "docs/security/**"
       - "scripts/**"
       - "Makefile"
       - "README.md"
@@ -23,6 +24,7 @@ on:
       - "Cargo.toml"
       - "Cargo.lock"
       - "contracts/**"
+      - "docs/security/**"
       - "scripts/**"
       - "Makefile"
       - "README.md"
@@ -56,6 +58,22 @@ jobs:
       - name: Install cargo-audit
         uses: taiki-e/install-action@cargo-audit
 
+      - name: Record toolchain and lockfile
+        run: |
+          rustc -vV
+          rustup show
+          sha256sum Cargo.lock
+          python3 -c "import json; print('approved_git_rev', json.load(open('docs/security/dependency-allowlist.json'))['git'][0]['rev'])"
+
+      - name: Verify dependency provenance
+        run: make provenance
+
+      - name: Provenance verifier negative tests
+        run: make provenance-test
+
+      - name: Audit dependencies
+        run: make audit
+
       - name: Run tests
         run: make test HOST_TARGET=x86_64-unknown-linux-gnu
 
@@ -64,6 +82,3 @@ jobs:
 
       - name: Check formatting
         run: make fmt-check
-
-      - name: Audit dependencies
-        run: cargo audit

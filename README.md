@@ -287,12 +287,16 @@ Documentos y scripts del paquete de release:
 | [`docs/security/MAINNET_CUSTODY_POLICY.md`](docs/security/MAINNET_CUSTODY_POLICY.md) | Separación deployer/admin, política de multisig/hardware wallet, rotación ante compromiso. |
 | [`docs/security/AUDIT_PROCESS.md`](docs/security/AUDIT_PROCESS.md) | Proceso de revisión de seguridad independiente, severidades, SLA, plantilla de sign-off (vacía hasta que ocurra una revisión real). |
 | [`docs/operations/MONITORING_AND_INCIDENT_RESPONSE.md`](docs/operations/MONITORING_AND_INCIDENT_RESPONSE.md) | Señales de monitoreo, niveles de incidente, criterios de pausa, rollback/migración, dueños nombrados. |
+| [`docs/security/DEPENDENCY_PROVENANCE.md`](docs/security/DEPENDENCY_PROVENANCE.md) | Política de procedencia: allowlist de git rev, `make provenance` / `make audit`, excepciones con expiry, rollback. |
+| `scripts/freeze-release.sh` (`make freeze-release`) | Congela commit, toolchain, hash de `Cargo.lock` y hashes WASM (artefacto sin firmar). |
 | `scripts/testnet-dry-run.sh` (`make testnet-dry-run`) | Deploy fresco en Testnet + escenarios adversariales, presupuesto de recursos, drill de pausa/recuperación y reconciliación. |
 | `scripts/canary-mainnet.sh` (`make canary-mainnet`) | Compra canary capada y con confirmación explícita contra Mainnet ya deployado y re-verificado; valida settlement, entrega y reconciliación. |
 
-Esta issue depende de [#9](https://github.com/Stellar-AgentVerse/Smart-contracts/issues/9)
-(política de procedencia de dependencias) — ese trabajo se resuelve en #9, no
-se duplica aquí.
+La procedencia de dependencias está implementada en
+[#9](https://github.com/Stellar-AgentVerse/Smart-contracts/issues/9)
+(`docs/security/dependency-allowlist.json`). El go-live restante (auditoría,
+custodia real, dry-run en vivo, economía Market V1, canary Mainnet) se
+sigue en [#33](https://github.com/Stellar-AgentVerse/Smart-contracts/issues/33).
 
 ### Invocar
 
@@ -350,7 +354,7 @@ Cargo.toml                       # workspace: tokens + marketplace
 ## Stack
 
 - **Soroban SDK**: `25.3.0`
-- **OZ Stellar Contracts**: `v0.7.1` (fungible token, ownable, pausable)
+- **OZ Stellar Contracts**: git `rev` `3f81125bed3114cc93f5fca6d13240082050269a` (tag `v0.7.1` is documentation only). See [`docs/security/DEPENDENCY_PROVENANCE.md`](docs/security/DEPENDENCY_PROVENANCE.md).
 - **Stellar CLI**: `26.1.0`
 - **Target**: `wasm32v1-none` (release), `aarch64-apple-darwin` (tests)
 

@@ -65,5 +65,19 @@ fmt-check:
 clippy:
 	cargo clippy --workspace --all-targets --target $(HOST_TARGET) -- -D warnings
 
+# Dependency provenance (#9): allowlist vs Cargo.toml/Cargo.lock, advisory expiry.
+provenance:
+	python3 scripts/verify-dependency-provenance.py
+
+provenance-test:
+	bash scripts/test-dependency-provenance.sh
+
+audit:
+	cargo audit
+
+# Unsigned release freeze (commit, toolchain, lockfile hash, WASM hashes).
+freeze-release:
+	bash scripts/freeze-release.sh
+
 clean:
 	cargo clean

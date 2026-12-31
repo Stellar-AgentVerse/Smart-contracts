@@ -8,6 +8,14 @@ members = [
 
 [workspace.dependencies]
 soroban-sdk = "=25.3.0"
+# OpenZeppelin Stellar Contracts — git pinned to the reviewed immutable
+# commit that Cargo.lock already resolved for tag v0.7.1. The human-readable
+# tag is documentation only, not the trust boundary. See
+# docs/security/DEPENDENCY_PROVENANCE.md and docs/security/dependency-allowlist.json.
+stellar-access = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "3f81125bed3114cc93f5fca6d13240082050269a" }
+stellar-contract-utils = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "3f81125bed3114cc93f5fca6d13240082050269a" }
+stellar-macros = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "3f81125bed3114cc93f5fca6d13240082050269a" }
+stellar-tokens = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "3f81125bed3114cc93f5fca6d13240082050269a" }
 
 [profile.release]
 opt-level = "z"

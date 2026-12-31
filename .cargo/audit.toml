@@ -1,0 +1,5 @@
+# cargo-audit configuration.
+# The ignore list MUST stay in sync with docs/security/advisory-exceptions.json.
+# `scripts/verify-dependency-provenance.py` fails if they drift or an exception expires.
+[advisories]
+ignore = []
