@@ -4,6 +4,7 @@ members = [
   "contracts/tokens",
   "contracts/marketplace",
   "contracts/private_access_prototype",
+  "contracts/compute_router",
 ]
 
 [workspace.dependencies]
